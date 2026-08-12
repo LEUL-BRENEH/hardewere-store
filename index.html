@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hardware Store Pro</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    :root {
+      --bg-body: #f8f5f0;
+      --bg-card: #ffffff;
+      --bg-header: linear-gradient(145deg, #e25d2c, #c94f1e);
+      --text-primary: #1e1e2a;
+      --text-secondary: #3d3d4a;
+      --border-light: #f0ebe4;
+      --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.03);
+      --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.12);
+      --badge-bg: rgba(226, 93, 44, 0.1);
+      --badge-color: #c94f1e;
+      --input-border: #ddd6cd;
+      --input-focus: #e25d2c;
+      --contact-info-bg: linear-gradient(135deg, #f8f5f0, #f0ebe4);
+      --contact-form-bg: #fcfaf7;
+      --footer-border: #e0d9d0;
+      --tagline-opacity: 0.9;
+      --header-text: #ffffff;
+    }
+
+    body.dark-mode {
+      --bg-body: #18181f;
+      --bg-card: #24242e;
+      --bg-header: linear-gradient(145deg, #b34a1e, #8f3a16);
+      --text-primary: #ececec;
+      --text-secondary: #b8b8c8;
+      --border-light: #33333f;
+      --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.6);
+      --badge-bg: rgba(226, 93, 44, 0.25);
+      --badge-color: #f09a7a;
+      --input-border: #444450;
+      --input-focus: #f07a4a;
+      --contact-info-bg: linear-gradient(135deg, #1f1f2a, #2a2a36);
+      --contact-form-bg: #1e1e28;
+      --footer-border: #33333f;
+      --tagline-opacity: 0.7;
+      --header-text: #f0ece6;
+    }
+
+    body {
+      background: var(--bg-body);
+      color: var(--text-primary);
+      padding: 1rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .container {
+      max-width: 1400px;
+      width: 100%;
+    }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: var(--bg-header);
+      padding: 1.2rem 2rem;
+      border-radius: 40px 40px 20px 20px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--header-text);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s ease;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+      animation: shimmer 8s infinite linear;
+      pointer-events: none;
+    }
+
+    @keyframes shimmer {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .header-left h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      animation: slideInLeft 0.8s ease;
+    }
+
+    .header-left h1 i {
+      color: #ffd966;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-60px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .header-left .tagline {
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1rem;
+      opacity: var(--tagline-opacity);
+      margin-top: 0.2rem;
+      animation: fadeInUp 1s ease 0.3s both;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeInUp 1s ease 0.5s both;
+      align-items: center;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 60px;
+      padding: 0.6rem 1.6rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-btn::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transition: all 0.5s ease;
+      transform: translate(-50%, -50%);
+    }
+
+    .nav-btn:hover::after {
+      width: 300px;
+      height: 300px;
+    }
+
+    .nav-btn i {
+      font-size: 1.1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-btn:hover {
+      background: white;
+      color: #c94f1e;
+      transform: scale(1.05) translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+      border-color: white;
+    }
+
+    .nav-btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Dark mode toggle */
+    .theme-toggle {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 60px;
+      padding: 0.6rem 1.2rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .theme-toggle:hover {
+      background: white;
+      color: #c94f1e;
+      transform: scale(1.05) translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+      border-color: white;
+    }
+
+    /* ===== PAGES ===== */
+    .page {
+      display: none;
+      animation: fadePage 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadePage {
+      0% { opacity: 0; transform: translateY(20px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ===== HOME ===== */
+    .hero {
+      text-align: center;
+      background: var(--bg-card);
+      padding: 2.5rem 2rem;
+      border-radius: 40px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid var(--border-light);
+    }
+
+    .hero::before {
+      content: '🔧';
+      position: absolute;
+      font-size: 8rem;
+      opacity: 0.03;
+      top: -30px;
+      right: -20px;
+      transform: rotate(15deg);
+    }
+
+    .hero h2 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      background: linear-gradient(45deg, var(--text-primary), #e25d2c, var(--text-primary));
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientText 4s ease infinite;
+    }
+
+    @keyframes gradientText {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .hero h2 i {
+      -webkit-text-fill-color: #e25d2c;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0.8rem auto 0;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      animation: fadeInUp 1s ease 0.3s both;
+    }
+
+    .shop-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 1.5rem 0 1.2rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      border-bottom: 4px solid #e25d2c;
+      padding-bottom: 0.5rem;
+      width: fit-content;
+      animation: slideInLeft 0.8s ease;
+    }
+
+    .shop-title i {
+      color: #e25d2c;
+      animation: rotateIcon 4s linear infinite;
+    }
+
+    @keyframes rotateIcon {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* ===== PRODUCT GRID ===== */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+      margin-bottom: 3rem;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border-radius: 28px;
+      padding: 1.5rem 1rem 1.8rem;
+      box-shadow: var(--shadow-md);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(226, 93, 44, 0.05), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .product-card:hover::before {
+      opacity: 1;
+    }
+
+    .product-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: var(--shadow-lg);
+      border-color: #e25d2c;
+    }
+
+    .product-card .product-image {
+      width: 140px;
+      height: 140px;
+      object-fit: contain;
+      border-radius: 24px;
+      background: var(--bg-body);
+      padding: 0.5rem;
+      border: 1px solid var(--border-light);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .product-card:hover .product-image {
+      transform: scale(1.05) rotate(-3deg);
+      border-color: #e25d2c;
+      box-shadow: 0 8px 20px rgba(226, 93, 44, 0.15);
+    }
+
+    .product-card h3 {
+      margin: 0.8rem 0 0.2rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      transition: color 0.3s ease;
+      color: var(--text-primary);
+    }
+
+    .product-card:hover h3 {
+      color: #e25d2c;
+    }
+
+    .product-card .price {
+      font-weight: 700;
+      color: #c94f1e;
+      font-size: 1.3rem;
+      margin: 0.2rem 0 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .product-card:hover .price {
+      transform: scale(1.05);
+    }
+
+    .product-card .chat-badge {
+      background: var(--badge-bg);
+      padding: 0.3rem 1.4rem;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--badge-color);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: 1px solid transparent;
+    }
+
+    .product-card:hover .chat-badge {
+      background: #e25d2c;
+      color: white;
+      border-color: #e25d2c;
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(226, 93, 44, 0.3);
+    }
+
+    .category-badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-color);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 0.8rem;
+      border-radius: 60px;
+      margin-top: 0.2rem;
+      letter-spacing: 0.3px;
+    }
+
+    /* ===== CONTACT PAGE ===== */
+    .contact-page {
+      background: var(--bg-card);
+      border-radius: 40px;
+      padding: 2.2rem 2.5rem 2.8rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+    }
+
+    .contact-page::before {
+      content: '📞';
+      position: absolute;
+      font-size: 10rem;
+      opacity: 0.03;
+      bottom: -30px;
+      right: -20px;
+      transform: rotate(-10deg);
+    }
+
+    .contact-page h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+      animation: slideInLeft 0.8s ease;
+    }
+
+    .contact-page h2 i {
+      color: #e25d2c;
+      animation: pulse 2s infinite;
+    }
+
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: stretch;
+    }
+
+    .contact-info {
+      flex: 1 1 280px;
+      background: var(--contact-info-bg);
+      padding: 1.8rem 2rem;
+      border-radius: 32px;
+      transition: all 0.4s ease;
+      border: 1px solid var(--border-light);
+    }
+
+    .contact-info:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .product-preview {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .product-preview .preview-image {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      border-radius: 28px;
+      background: var(--bg-body);
+      padding: 0.5rem;
+      border: 2px solid var(--border-light);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .product-preview .preview-image:hover {
+      transform: scale(1.05);
+      border-color: #e25d2c;
+    }
+
+    .product-preview .info {
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: var(--text-primary);
+    }
+
+    .product-preview .info span {
+      display: block;
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    .contact-form {
+      flex: 2 1 340px;
+      background: var(--contact-form-bg);
+      padding: 1.8rem 2rem;
+      border-radius: 32px;
+      border: 1px solid var(--border-light);
+      transition: all 0.4s ease;
+    }
+
+    .contact-form:hover {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-form h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .contact-form h3 i {
+      animation: pulse 2s infinite;
+    }
+
+    .contact-form label {
+      font-weight: 600;
+      display: block;
+      margin: 0.8rem 0 0.2rem;
+      transition: color 0.3s ease;
+      color: var(--text-primary);
+    }
+
+    .contact-form label:hover {
+      color: #e25d2c;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 2px solid var(--input-border);
+      border-radius: 60px;
+      font-size: 1rem;
+      background: var(--bg-body);
+      color: var(--text-primary);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .contact-form textarea {
+      border-radius: 24px;
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--input-focus);
+      box-shadow: 0 0 0 6px rgba(226, 93, 44, 0.08);
+      transform: scale(1.01);
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #25D366, #1da85c);
+      border: none;
+      color: white;
+      font-weight: 700;
+      padding: 0.8rem 2.4rem;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      margin-top: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .submit-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .submit-btn:hover::before {
+      left: 100%;
+    }
+
+    .submit-btn:hover {
+      transform: scale(1.05) translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+    }
+
+    .submit-btn:active {
+      transform: scale(0.95);
+    }
+
+    .submit-btn i {
+      font-size: 1.3rem;
+      animation: pulse 2s infinite;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 1.8rem;
+      color: #c94f1e;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      padding: 0.5rem 1rem;
+      border-radius: 60px;
+    }
+
+    .back-link:hover {
+      color: #a03f1a;
+      transform: translateX(-8px);
+      background: rgba(226, 93, 44, 0.05);
+    }
+
+    .footer-note {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--footer-border);
+      padding-top: 1.8rem;
+      width: 100%;
+      animation: fadeInUp 1s ease 0.5s both;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 0.8s ease infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media screen and (max-width: 992px) {
+      .shop-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.4rem;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.5rem;
+      }
+      .nav-buttons {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+
+    @media screen and (max-width: 640px) {
+      body {
+        padding: 0.6rem;
+      }
+      .header-left h1 {
+        font-size: 1.6rem;
+      }
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+      .shop-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .product-card .product-image {
+        width: 100px;
+        height: 100px;
+      }
+      .contact-page {
+        padding: 1.5rem;
+      }
+      .contact-grid {
+        flex-direction: column;
+      }
+      .nav-btn {
+        padding: 0.4rem 1.2rem;
+        font-size: 0.9rem;
+      }
+      .theme-toggle {
+        padding: 0.4rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    @media screen and (max-width: 420px) {
+      .shop-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <header>
+      <div class="header-left">
+        <h1><i class="fas fa-hard-hat"></i> My Hardware Store</h1>
+        <div class="tagline"><i class="fas fa-wrench"></i> Quality tools · construction · hardware</div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" id="homeNavBtn"><i class="fas fa-house"></i> <span>Home</span></button>
+        <button class="nav-btn" id="contactNavBtn"><i class="fas fa-envelope"></i> <span>Contact</span></button>
+        <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i> <span>Theme</span></button>
+      </div>
+    </header>
+
+    <!-- ===== HOME PAGE ===== -->
+    <div class="page active" id="homePage">
+      <div class="hero reveal">
+        <h2>Build Strong. Build Smart. Build Better. <i class="fas fa-tools"></i></h2>
+        <p>Quality hardware, professional tools, and reliable construction solutions made to power every project. From plumbing and building supplies to tools, safety equipment, and hardware essentials — My Hardware Store has what you need to get the job done right.</p>
+      </div>
+
+      <h2 class="shop-title reveal"><i class="fas fa-store-alt"></i> Shop</h2>
+
+      <div class="shop-grid" id="productGrid">
+        <!-- 40+ products - keeping all original items -->
+        <!-- Product 1 -->
+        <div class="product-card reveal" data-name="Pipe/riser clamps" data-image="https://th.bing.com/th/id/OIP.3wF5dXGkLXV9V8i6VjUoJAHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.3wF5dXGkLXV9V8i6VjUoJAHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Pipe clamps" loading="lazy">
+          <h3>Pipe/riser clamps</h3>
+          <div class="price">$12</div>
+          <span class="category-badge">Plumbing</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 2 -->
+        <div class="product-card reveal" data-name="Pipe hangers" data-image="https://th.bing.com/th/id/OIP.XUtiJJkssir_Jf6stecOrQHaHa?w=170&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.XUtiJJkssir_Jf6stecOrQHaHa?w=170&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Pipe hangers" loading="lazy">
+          <h3>Pipe hangers</h3>
+          <div class="price">$14</div>
+          <span class="category-badge">Plumbing</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-card reveal" data-name="PEX tubing cutters" data-image="https://th.bing.com/th/id/OIP.RCeR7YIUvrsONjskF0I6uwHaHa?w=173&h=187&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.RCeR7YIUvrsONjskF0I6uwHaHa?w=173&h=187&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="PEX cutters" loading="lazy">
+          <h3>PEX tubing cutters</h3>
+          <div class="price">$18</div>
+          <span class="category-badge">Plumbing</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 4 -->
+        <div class="product-card reveal" data-name="Basin wrenches" data-image="https://th.bing.com/th/id/OIP.0Vk69XYqJ26A59HMSNruNAHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.0Vk69XYqJ26A59HMSNruNAHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Basin wrenches" loading="lazy">
+          <h3>Basin wrenches</h3>
+          <div class="price">$22</div>
+          <span class="category-badge">Plumbing</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 5 -->
+        <div class="product-card reveal" data-name="PVC pipe cutter" data-image="https://th.bing.com/th/id/OIP.4X9XQox8GxkKjqSK0IsCugHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.4X9XQox8GxkKjqSK0IsCugHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="PVC cutter" loading="lazy">
+          <h3>PVC pipe cutter</h3>
+          <div class="price">$16</div>
+          <span class="category-badge">Plumbing</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 6 -->
+        <div class="product-card reveal" data-name="Pipe threader set" data-image="https://th.bing.com/th/id/OIP.3hGWY5bF4gCst4aHNmHhZwHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.3hGWY5bF4gCst4aHNmHhZwHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Pipe threader" loading="lazy">
+          <h3>Pipe threader set</h3>
+          <div class="price">$45</div>
+          <span class="category-badge">Plumbing</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 7 -->
+        <div class="product-card reveal" data-name="Deburring tools" data-image="https://th.bing.com/th/id/OIP.hEKOhXp0TwP7qBmbDkNNjgHaHa?w=181&h=181&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.hEKOhXp0TwP7qBmbDkNNjgHaHa?w=181&h=181&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Deburring tools" loading="lazy">
+          <h3>Deburring tools</h3>
+          <div class="price">$15</div>
+          <span class="category-badge">Tools</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 8 -->
+        <div class="product-card reveal" data-name="Caulking guns" data-image="https://th.bing.com/th/id/OIP.8TzCxWUx3Kxb23Acn5D2lQHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.8TzCxWUx3Kxb23Acn5D2lQHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Caulking guns" loading="lazy">
+          <h3>Caulking guns</h3>
+          <div class="price">$10</div>
+          <span class="category-badge">Tools</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 9 -->
+        <div class="product-card reveal" data-name="Heavy-duty measuring tapes" data-image="https://th.bing.com/th/id/OIP.9F_7_V6fCSngCOfhaeCqTQHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.9F_7_V6fCSngCOfhaeCqTQHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Measuring tapes" loading="lazy">
+          <h3>Heavy-duty measuring tapes</h3>
+          <div class="price">$20</div>
+          <span class="category-badge">Tools</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 10 -->
+        <div class="product-card reveal" data-name="Drywall hand tools" data-image="https://th.bing.com/th/id/OIP._1e1MQ_xEuM5rB2xNt47qgHaHm?w=184&h=189&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP._1e1MQ_xEuM5rB2xNt47qgHaHm?w=184&h=189&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Drywall tools" loading="lazy">
+          <h3>Drywall hand tools</h3>
+          <div class="price">$25</div>
+          <span class="category-badge">Tools</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 11 -->
+        <div class="product-card reveal" data-name="Putty knives set" data-image="https://th.bing.com/th/id/OIP.5Yh7W6QpB8KjLmN2l8GJcgHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.5Yh7W6QpB8KjLmN2l8GJcgHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Putty knives" loading="lazy">
+          <h3>Putty knives set</h3>
+          <div class="price">$18</div>
+          <span class="category-badge">Tools</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 12 -->
+        <div class="product-card reveal" data-name="Utility knives" data-image="https://th.bing.com/th/id/OIP.3u1sK7dV86L8DfZREAQBpQHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.3u1sK7dV86L8DfZREAQBpQHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Utility knives" loading="lazy">
+          <h3>Utility knives</h3>
+          <div class="price">$8</div>
+          <span class="category-badge">Tools</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 13 -->
+        <div class="product-card reveal" data-name="Tile spacers/leveling kits" data-image="https://th.bing.com/th/id/OIP.pqidwM2ApkycPAucqmtGVgHaHa?w=179&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.pqidwM2ApkycPAucqmtGVgHaHa?w=179&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Tile spacers" loading="lazy">
+          <h3>Tile spacers/leveling kits</h3>
+          <div class="price">$12</div>
+          <span class="category-badge">Construction</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 14 -->
+        <div class="product-card reveal" data-name="Construction knee pads" data-image="https://th.bing.com/th/id/OIP.8D0K1GkH0QfjCGvItzQcGQHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.8D0K1GkH0QfjCGvItzQcGQHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Knee pads" loading="lazy">
+          <h3>Construction knee pads</h3>
+          <div class="price">$28</div>
+          <span class="category-badge">Construction</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 15 -->
+        <div class="product-card reveal" data-name="Tool/storage organizers" data-image="https://th.bing.com/th/id/OIP._WRg8DyUf8Mfr1i23cW4HQHaF7?w=236&h=189&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP._WRg8DyUf8Mfr1i23cW4HQHaF7?w=236&h=189&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Organizers" loading="lazy">
+          <h3>Tool/storage organizers</h3>
+          <div class="price">$32</div>
+          <span class="category-badge">Construction</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 16 -->
+        <div class="product-card reveal" data-name="Masonry trowel set" data-image="https://th.bing.com/th/id/OIP.1QN6V7BdiYqQz5fY1uIEkAHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.1QN6V7BdiYqQz5fY1uIEkAHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Trowel set" loading="lazy">
+          <h3>Masonry trowel set</h3>
+          <div class="price">$35</div>
+          <span class="category-badge">Construction</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 17 -->
+        <div class="product-card reveal" data-name="Leveling tools" data-image="https://th.bing.com/th/id/OIP.2Vc7jVbJgsJXJ2yXzWkZAgHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.2Vc7jVbJgsJXJ2yXzWkZAgHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Level tools" loading="lazy">
+          <h3>Leveling tools</h3>
+          <div class="price">$24</div>
+          <span class="category-badge">Construction</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 18 -->
+        <div class="product-card reveal" data-name="Safety harness kit" data-image="https://th.bing.com/th/id/OIP.5XXZpZQdL2K8jqjX0PHSyQHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.5XXZpZQdL2K8jqjX0PHSyQHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Safety harness" loading="lazy">
+          <h3>Safety harness kit</h3>
+          <div class="price">$55</div>
+          <span class="category-badge">Safety</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 19 -->
+        <div class="product-card reveal" data-name="Door hinges" data-image="https://th.bing.com/th/id/OIP.1zHAdSdTSJu_i_ftCE41-AHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.1zHAdSdTSJu_i_ftCE41-AHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Door hinges" loading="lazy">
+          <h3>Door hinges</h3>
+          <div class="price">$9</div>
+          <span class="category-badge">Hardware</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 20 -->
+        <div class="product-card reveal" data-name="Door closers" data-image="https://th.bing.com/th/id/OIP.5YduMsX6S3GY6jU3A9_NGAHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.5YduMsX6S3GY6jU3A9_NGAHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Door closers" loading="lazy">
+          <h3>Door closers</h3>
+          <div class="price">$38</div>
+          <span class="category-badge">Hardware</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 21 -->
+        <div class="product-card reveal" data-name="Cabinet hardware" data-image="https://th.bing.com/th/id/OIP.xc7qIBQ2_t_OLsmyBGEO2QHaHa?w=212&h=212&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.xc7qIBQ2_t_OLsmyBGEO2QHaHa?w=212&h=212&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Cabinet hardware" loading="lazy">
+          <h3>Cabinet hardware</h3>
+          <div class="price">$15</div>
+          <span class="category-badge">Hardware</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 22 -->
+        <div class="product-card reveal" data-name="Furniture brackets" data-image="https://th.bing.com/th/id/OIP.n1X1D-wRnHnTPmS1oRqTIAHaHa?w=175&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.n1X1D-wRnHnTPmS1oRqTIAHaHa?w=175&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Furniture brackets" loading="lazy">
+          <h3>Furniture brackets</h3>
+          <div class="price">$7</div>
+          <span class="category-badge">Hardware</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 23 -->
+        <div class="product-card reveal" data-name="Locks & deadbolts" data-image="https://th.bing.com/th/id/OIP.6XzAXzZYjzYZlKf1hK9z0wHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.6XzAXzZYjzYZlKf1hK9z0wHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Locks" loading="lazy">
+          <h3>Locks & deadbolts</h3>
+          <div class="price">$25</div>
+          <span class="category-badge">Hardware</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 24 -->
+        <div class="product-card reveal" data-name="Drawer slides" data-image="https://th.bing.com/th/id/OIP.7Jp4NlR5WNfFTp-wbN10nQHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.7Jp4NlR5WNfFTp-wbN10nQHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Drawer slides" loading="lazy">
+          <h3>Drawer slides</h3>
+          <div class="price">$18</div>
+          <span class="category-badge">Hardware</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 25 -->
+        <div class="product-card reveal" data-name="Wire connectors" data-image="https://th.bing.com/th/id/OIP.8XwRk3Lm2ZQqJvY7q6qJ-wHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.8XwRk3Lm2ZQqJvY7q6qJ-wHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Wire connectors" loading="lazy">
+          <h3>Wire connectors</h3>
+          <div class="price">$6</div>
+          <span class="category-badge">Electrical</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 26 -->
+        <div class="product-card reveal" data-name="Electrical tape" data-image="https://th.bing.com/th/id/OIP.9zZXF1r5hJgKjLmN2l8GJcgHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.9zZXF1r5hJgKjLmN2l8GJcgHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Electrical tape" loading="lazy">
+          <h3>Electrical tape</h3>
+          <div class="price">$4</div>
+          <span class="category-badge">Electrical</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 27 -->
+        <div class="product-card reveal" data-name="Outlet covers" data-image="https://th.bing.com/th/id/OIP.1qK5M8LhXpJwRjNm2l8GJcgHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.1qK5M8LhXpJwRjNm2l8GJcgHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Outlet covers" loading="lazy">
+          <h3>Outlet covers</h3>
+          <div class="price">$3</div>
+          <span class="category-badge">Electrical</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 28 -->
+        <div class="product-card reveal" data-name="Circuit tester" data-image="https://th.bing.com/th/id/OIP.2Vc7jVbJgsJXJ2yXzWkZAgHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.2Vc7jVbJgsJXJ2yXzWkZAgHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Circuit tester" loading="lazy">
+          <h3>Circuit tester</h3>
+          <div class="price">$14</div>
+          <span class="category-badge">Electrical</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 29 -->
+        <div class="product-card reveal" data-name="Paint brushes set" data-image="https://th.bing.com/th/id/OIP.3u1sK7dV86L8DfZREAQBpQHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.3u1sK7dV86L8DfZREAQBpQHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Paint brushes" loading="lazy">
+          <h3>Paint brushes set</h3>
+          <div class="price">$16</div>
+          <span class="category-badge">Paint</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 30 -->
+        <div class="product-card reveal" data-name="Paint rollers" data-image="https://th.bing.com/th/id/OIP.5Yh7W6QpB8KjLmN2l8GJcgHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.5Yh7W6QpB8KjLmN2l8GJcgHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Paint rollers" loading="lazy">
+          <h3>Paint rollers</h3>
+          <div class="price">$12</div>
+          <span class="category-badge">Paint</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 31 -->
+        <div class="product-card reveal" data-name="Sandpaper assortment" data-image="https://th.bing.com/th/id/OIP.4X9XQox8GxkKjqSK0IsCugHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.4X9XQox8GxkKjqSK0IsCugHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Sandpaper" loading="lazy">
+          <h3>Sandpaper assortment</h3>
+          <div class="price">$8</div>
+          <span class="category-badge">Paint</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 32 -->
+        <div class="product-card reveal" data-name="Paint trays" data-image="https://th.bing.com/th/id/OIP.3hGWY5bF4gCst4aHNmHhZwHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.3hGWY5bF4gCst4aHNmHhZwHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Paint trays" loading="lazy">
+          <h3>Paint trays</h3>
+          <div class="price">$5</div>
+          <span class="category-badge">Paint</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 33 -->
+        <div class="product-card reveal" data-name="Screwdriver set" data-image="https://th.bing.com/th/id/OIP.1QN6V7BdiYqQz5fY1uIEkAHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.1QN6V7BdiYqQz5fY1uIEkAHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Screwdrivers" loading="lazy">
+          <h3>Screwdriver set</h3>
+          <div class="price">$22</div>
+          <span class="category-badge">Fasteners</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 34 -->
+        <div class="product-card reveal" data-name="Wrench set" data-image="https://th.bing.com/th/id/OIP.6XzAXzZYjzYZlKf1hK9z0wHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.6XzAXzZYjzYZlKf1hK9z0wHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Wrench set" loading="lazy">
+          <h3>Wrench set</h3>
+          <div class="price">$30</div>
+          <span class="category-badge">Fasteners</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 35 -->
+        <div class="product-card reveal" data-name="Hammer set" data-image="https://th.bing.com/th/id/OIP.7Jp4NlR5WNfFTp-wbN10nQHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.7Jp4NlR5WNfFTp-wbN10nQHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Hammers" loading="lazy">
+          <h3>Hammer set</h3>
+          <div class="price">$26</div>
+          <span class="category-badge">Fasteners</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 36 -->
+        <div class="product-card reveal" data-name="Nail assortment" data-image="https://th.bing.com/th/id/OIP.8XwRk3Lm2ZQqJvY7q6qJ-wHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.8XwRk3Lm2ZQqJvY7q6qJ-wHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Nails" loading="lazy">
+          <h3>Nail assortment</h3>
+          <div class="price">$7</div>
+          <span class="category-badge">Fasteners</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 37 -->
+        <div class="product-card reveal" data-name="Screw assortment" data-image="https://th.bing.com/th/id/OIP.9zZXF1r5hJgKjLmN2l8GJcgHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.9zZXF1r5hJgKjLmN2l8GJcgHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Screws" loading="lazy">
+          <h3>Screw assortment</h3>
+          <div class="price">$6</div>
+          <span class="category-badge">Fasteners</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 38 -->
+        <div class="product-card reveal" data-name="Anchor bolts" data-image="https://th.bing.com/th/id/OIP.1qK5M8LhXpJwRjNm2l8GJcgHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.1qK5M8LhXpJwRjNm2l8GJcgHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Anchor bolts" loading="lazy">
+          <h3>Anchor bolts</h3>
+          <div class="price">$10</div>
+          <span class="category-badge">Fasteners</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 39 -->
+        <div class="product-card reveal" data-name="Washers & nuts set" data-image="https://th.bing.com/th/id/OIP.2Vc7jVbJgsJXJ2yXzWkZAgHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.2Vc7jVbJgsJXJ2yXzWkZAgHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Washers" loading="lazy">
+          <h3>Washers & nuts set</h3>
+          <div class="price">$8</div>
+          <span class="category-badge">Fasteners</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+        <!-- Product 40 -->
+        <div class="product-card reveal" data-name="Hex key set" data-image="https://th.bing.com/th/id/OIP.5XXZpZQdL2K8jqjX0PHSyQHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3">
+          <img class="product-image" src="https://th.bing.com/th/id/OIP.5XXZpZQdL2K8jqjX0PHSyQHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Hex keys" loading="lazy">
+          <h3>Hex key set</h3>
+          <div class="price">$12</div>
+          <span class="category-badge">Fasteners</span>
+          <span class="chat-badge"><i class="fas fa-comment-dots"></i> chat know</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CONTACT PAGE ===== -->
+    <div class="page" id="contactPage">
+      <div class="contact-page">
+        <h2><i class="fas fa-headset"></i> Contact us</h2>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="product-preview">
+              <img class="preview-image" id="contactImage" src="https://th.bing.com/th/id/OIP.3wF5dXGkLXV9V8i6VjUoJAHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Product preview" />
+              <div class="info">
+                <span id="contactNameDisplay">Pipe/riser clamps</span>
+                <span style="font-weight: 400; font-size: 0.9rem; color: var(--text-secondary);">auto‑filled from product</span>
+              </div>
+            </div>
+            <p style="margin-top: 1.2rem; color: var(--text-primary); border-top: 1px solid var(--border-light); padding-top: 0.8rem;">
+              <i class="fas fa-store"></i> My Hardware Store · 24/7 support
+            </p>
+            <button class="back-link" id="backToHomeBtn"><i class="fas fa-arrow-left"></i> Back to shop</button>
+          </div>
+          <div class="contact-form">
+            <h3><i class="fab fa-whatsapp" style="color:#25D366;"></i> WhatsApp message</h3>
+            <form id="contactForm">
+              <label for="name">Your name</label>
+              <input type="text" id="name" placeholder="John Doe" required />
+
+              <label for="phone">Phone number (optional)</label>
+              <input type="tel" id="phone" placeholder="+251 967113279" />
+
+              <label for="msg">Message</label>
+              <textarea id="msg" placeholder="I'm interested in ..." required></textarea>
+
+              <button type="submit" class="submit-btn" id="whatsappBtn">
+                <i class="fab fa-whatsapp"></i> Send via WhatsApp
+              </button>
+            </form>
+            <p style="margin-top: 0.8rem; font-size: 0.8rem; color: var(--text-secondary);">
+              <i class="fas fa-lock" style="margin-right: 0.3rem;"></i> Your message will open WhatsApp
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <i class="fas fa-tools"></i> My Hardware Store — built for pros &amp; DIY
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // ===== DOM REFS =====
+      const homePage = document.getElementById('homePage');
+      const contactPage = document.getElementById('contactPage');
+      const homeNavBtn = document.getElementById('homeNavBtn');
+      const contactNavBtn = document.getElementById('contactNavBtn');
+      const backToHomeBtn = document.getElementById('backToHomeBtn');
+      const productCards = document.querySelectorAll('.product-card');
+      const contactImage = document.getElementById('contactImage');
+      const contactNameDisplay = document.getElementById('contactNameDisplay');
+      const contactForm = document.getElementById('contactForm');
+      const whatsappBtn = document.getElementById('whatsappBtn');
+      const themeToggle = document.getElementById('themeToggle');
+
+      // ===== STORAGE KEYS =====
+      const STORAGE_KEYS = {
+        PAGE: 'hardware_store_page',
+        PRODUCT_NAME: 'hardware_store_product_name',
+        PRODUCT_IMAGE: 'hardware_store_product_image',
+        THEME: 'hardware_store_theme'
+      };
+
+      // ===== DEFAULT PRODUCT =====
+      const DEFAULT_PRODUCT = {
+        name: 'Pipe/riser clamps',
+        image: 'https://th.bing.com/th/id/OIP.3wF5dXGkLXV9V8i6VjUoJAHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3'
+      };
+
+      // ===== CURRENT PRODUCT =====
+      let currentProduct = {
+        name: localStorage.getItem(STORAGE_KEYS.PRODUCT_NAME) || DEFAULT_PRODUCT.name,
+        image: localStorage.getItem(STORAGE_KEYS.PRODUCT_IMAGE) || DEFAULT_PRODUCT.image
+      };
+
+      // ===== THEME =====
+      function setTheme(theme) {
+        if (theme === 'dark') {
+          document.body.classList.add('dark-mode');
+          themeToggle.innerHTML = '<i class="fas fa-sun"></i> <span>Light</span>';
+        } else {
+          document.body.classList.remove('dark-mode');
+          themeToggle.innerHTML = '<i class="fas fa-moon"></i> <span>Theme</span>';
+        }
+        localStorage.setItem(STORAGE_KEYS.THEME, theme);
+      }
+
+      function toggleTheme() {
+        const isDark = document.body.classList.contains('dark-mode');
+        setTheme(isDark ? 'light' : 'dark');
+      }
+
+      // Restore theme
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'light';
+      setTheme(savedTheme);
+      themeToggle.addEventListener('click', toggleTheme);
+
+      // ===== PAGE NAVIGATION =====
+      function showPage(pageId) {
+        homePage.classList.remove('active');
+        contactPage.classList.remove('active');
+        if (pageId === 'home') {
+          homePage.classList.add('active');
+          localStorage.setItem(STORAGE_KEYS.PAGE, 'home');
+          setTimeout(triggerReveal, 100);
+        } else if (pageId === 'contact') {
+          contactPage.classList.add('active');
+          localStorage.setItem(STORAGE_KEYS.PAGE, 'contact');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      homeNavBtn.addEventListener('click', () => showPage('home'));
+      contactNavBtn.addEventListener('click', () => showPage('contact'));
+      backToHomeBtn.addEventListener('click', () => showPage('home'));
+
+      // ===== UPDATE CONTACT PREVIEW =====
+      function updateContactPreview(name, imageSrc) {
+        currentProduct.name = name || DEFAULT_PRODUCT.name;
+        currentProduct.image = imageSrc || DEFAULT_PRODUCT.image;
+
+        localStorage.setItem(STORAGE_KEYS.PRODUCT_NAME, currentProduct.name);
+        localStorage.setItem(STORAGE_KEYS.PRODUCT_IMAGE, currentProduct.image);
+
+        contactNameDisplay.textContent = currentProduct.name;
+        contactImage.src = currentProduct.image;
+
+        contactImage.style.animation = 'none';
+        setTimeout(() => {
+          contactImage.style.animation = 'pulse 0.5s ease';
+        }, 10);
+      }
+
+      // ===== PRODUCT CLICK =====
+      productCards.forEach(card => {
+        card.addEventListener('click', function(e) {
+          const name = this.dataset.name || this.querySelector('h3')?.innerText || 'Hardware item';
+          const image = this.dataset.image || this.querySelector('img')?.src || DEFAULT_PRODUCT.image;
+          updateContactPreview(name, image);
+          showPage('contact');
+        });
+      });
+
+      // ===== RESTORE STATE =====
+      function restoreState() {
+        updateContactPreview(currentProduct.name, currentProduct.image);
+        const savedPage = localStorage.getItem(STORAGE_KEYS.PAGE);
+        if (savedPage === 'contact') {
+          showPage('contact');
+        } else {
+          showPage('home');
+        }
+      }
+
+      // ===== WHATSAPP SUBMIT =====
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('name').value.trim() || 'Customer';
+        const phone = document.getElementById('phone').value.trim() || '+251967113279';
+        const message = document.getElementById('msg').value.trim() || 'I am interested in your product.';
+
+        const cleanPhone = phone.replace(/\s/g, '');
+        const waNumber = cleanPhone.startsWith('+') ? cleanPhone : '+' + cleanPhone;
+
+        const productInfo = `Product: ${currentProduct.name}`;
+        const fullMsg = `Hello! My name is ${name}.%0A${productInfo}%0A%0A${message}`;
+
+        const waUrl = `https://wa.me/${waNumber}?text=${fullMsg}`;
+
+        whatsappBtn.innerHTML = '<span class="spinner"></span> Opening...';
+        whatsappBtn.disabled = true;
+
+        setTimeout(() => {
+          window.open(waUrl, '_blank');
+          whatsappBtn.innerHTML = '<i class="fab fa-whatsapp"></i> Send via WhatsApp';
+          whatsappBtn.disabled = false;
+        }, 500);
+      });
+
+      // ===== SCROLL REVEAL =====
+      function triggerReveal() {
+        const reveals = document.querySelectorAll('.reveal');
+        reveals.forEach((el, index) => {
+          setTimeout(() => {
+            el.classList.add('active');
+          }, index * 50);
+        });
+      }
+
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.reveal').forEach(el => {
+        observer.observe(el);
+      });
+
+      // ===== KEYBOARD =====
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') showPage('home');
+        if ((e.key === 'c' || e.key === 'C') && !contactPage.classList.contains('active')) showPage('contact');
+        if ((e.key === 'h' || e.key === 'H') && !homePage.classList.contains('active')) showPage('home');
+      });
+
+      // ===== INIT =====
+      restoreState();
+      console.log('🔧 Hardware Store Pro loaded with 40+ products!');
+      console.log('📱 Press "C" for contact, "H" for home, "ESC" to go home.');
+      console.log('💾 State and theme are saved in localStorage.');
+
+    })();
+  </script>
+
+</body>
+</html>
